@@ -1,0 +1,224 @@
+<section class="text-gray bg-opacity-40 relative">
+  <app-side-nav-bar></app-side-nav-bar>
+
+  <div class="container px-12 py-4 mx-auto">
+    <div class="lg:w-3/4 md:w-2 mx-auto">
+
+
+      <h1 class="text-gray-400">BIENVENIDO A INVENTARIOS</h1>
+
+      <div class="demo-button-container">
+        <div class="p-2 w-full">
+
+          <mat-expansion-panel hideToggle>
+            <mat-expansion-panel-header>
+              <mat-panel-title> 
+                <mat-button-toggle (click)="addData()" >
+                <mat-icon>add</mat-icon>
+              </mat-button-toggle>
+              </mat-panel-title>
+              <mat-panel-description> 
+                &nbsp;&nbsp;&nbsp;
+                &nbsp;&nbsp;&nbsp;
+                &nbsp;&nbsp;&nbsp;
+                &nbsp;&nbsp;&nbsp;
+                &nbsp;&nbsp;&nbsp;
+                &nbsp;&nbsp;&nbsp;
+                &nbsp;&nbsp;&nbsp;
+                <b class="text-gray-400">AGREGAR INVENTARIO</b>
+              </mat-panel-description>
+            </mat-expansion-panel-header>
+
+                <form [formGroup]="inventoryForm" (ngSubmit)="submit()" class="flex flex-wrap -m-2">
+
+                  <div class="p-2 w-full">
+                    <div class="relative">
+                      <label for="nombre" class="leading-7 text-sm text-gray-400">Orden de Servicio</label>
+                      <input type="text" 
+                            id="orden"
+                            formControlName="orden"
+                            class="w-full bg-opacity-40 rounded border border-{{themeClass}} focus:border-{{themeClass}}-100 focus:ring-2 focus:ring-{{themeClass}} text-base outline-none text-gray py-1 px-3 leading-8 transition-colors duration-200 ease-in-out"
+                            required>
+                    </div>
+                  </div>
+                  <div class="p-2 w-full">
+                    <div class="relative">
+                      <label for="factura" class="leading-7 text-sm text-gray-400">Factura</label>
+                      <input type="text" 
+                            id="factura"
+                            formControlName="factura"
+                            class="w-full bg-opacity-40 rounded border border-{{themeClass}} focus:border-{{themeClass}}-100 focus:ring-2 focus:ring-{{themeClass}} text-base outline-none text-gray py-1 px-3 leading-8 transition-colors duration-200 ease-in-out"
+                            required>
+                    </div>
+                  </div>
+                  <div class="p-2 w-1/3">
+                    <div class="relative">
+                      <label for="fecha" class="leading-7 text-sm text-gray-400">Fecha</label><br/>
+                      <mat-form-field>
+                      <mat-label></mat-label>
+                      <input matInput [matDatepicker]="picker" >
+                      <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+                      <mat-datepicker #picker></mat-datepicker>
+                    </mat-form-field>
+                    </div>
+                  </div>
+
+                <div class="p-2 w-1/3">
+                    <div class="relative">
+                      <label for="proveedor" class="leading-7 text-sm text-gray-400">Proveedor</label>
+                     <br>
+                        <mat-form-field>
+                            <mat-label></mat-label>
+                            <select matNativeControl>
+                                <option value="bayern">Bayern</option>
+                                <option value="pfizer">Pfzier</option>
+                                <option value="astra">Astra Zeneca</option>
+                            </select>
+                        </mat-form-field>
+                     
+                     <!--
+                      <input type="text" 
+                            id="proveedor"
+                            formControlName="proveedor"
+                            class="w-full bg-opacity-40 rounded border border-{{themeClass}} focus:border-{{themeClass}}-100 focus:ring-2 focus:ring-{{themeClass}} text-base outline-none text-gray py-1 px-3 leading-8 transition-colors duration-200 ease-in-out"
+                            required>-->
+                    </div>
+                  </div>
+
+
+                  <div class="p-2 w-1/3">
+                    <div class="relative">
+                      <label for="monto" class="leading-7 text-sm text-gray-400">Monto</label><br/>
+                      <mat-form-field  class="leading-7 text-sm text-{{themeClass}}" floatLabel="always">
+                        <input matInput 
+                              type="number" 
+                              class="w-full bg-opacity-40 rounded border border-{{themeClass}} focus:border-{{themeClass}}-100 focus:ring-2 focus:ring-{{themeClass}} text-base outline-none text-gray py-1 px-3 leading-8 transition-colors duration-200 ease-in-out"
+                              required 
+                              placeholder="0" 
+                              autocomplete="off"/>
+                      </mat-form-field>
+                    </div>
+                  </div>
+                <div class="p-2 w-full">
+                    <div class="relative">
+                      <label for="comprobante" class="leading-7 text-sm text-gray-400">Comprobante</label>
+                      <input type="text" 
+                            id="comprobante"
+                            formControlName="comprobante"
+                            class="w-full bg-opacity-40 rounded border border-{{themeClass}} focus:border-{{themeClass}}-100 focus:ring-2 focus:ring-{{themeClass}} text-base outline-none text-gray py-1 px-3 leading-8 transition-colors duration-200 ease-in-out"
+                            required>
+                    </div>
+                  </div>
+
+
+                  <div class="p-2 w-full">
+                    <div class="relative">
+                      <label for="detalle" class="leading-7 text-sm text-gray-400">Detalle</label>
+                      <textarea matInput id="detalle"
+                            formControlName="detalle"
+                            class="w-full bg-opacity-40 rounded border border-{{themeClass}} focus:border-{{themeClass}}-100 focus:ring-2 focus:ring-{{themeClass}} text-base outline-none text-gray py-1 px-3 leading-8 transition-colors duration-200 ease-in-out"
+                            value=""
+                            required></textarea>
+                    </div>
+                  </div>
+
+
+                <div class="p-2 w-full">
+                    <div class="relative">
+                      <label for="responsable" class="leading-7 text-sm text-gray-400">Responsable</label>
+                     
+                        <mat-form-field>
+                            <mat-label></mat-label>
+                            <select matNativeControl>
+                                <option value="carlos">Carlos</option>
+                                <option value="ximena">Ximena</option>
+                                <option value="lucia">Lucia</option>
+                            </select>
+                        </mat-form-field>
+                    </div>
+                  </div>
+
+                  <div class="p-2 w-full">
+                    <button matButton="elevated" (click)="addData()" type="submit"
+                            class="demo-button flex  text-gray-100 bg-{{themeClass}} border-0 py-1 px-12 focus:outline-none hover:bg-blue-500 rounded text-sm">
+                      Agregar
+                    </button>
+                  </div>
+
+                </form>
+          </mat-expansion-panel>
+        </div>
+      </div>
+      <br/>
+
+      <table mat-table [dataSource]="dataSource" class="mat-elevation-z8 demo-table">
+        <!-- Position Column -->
+        <ng-container matColumnDef="orden">
+          <th mat-header-cell *matHeaderCellDef class="text-center text-{{themeClass}}">Orden</th>
+          <td mat-cell *matCellDef="let element" class="text-center">{{element.orden}}</td>
+        </ng-container>
+
+        <!-- Name Column -->
+        <ng-container matColumnDef="factura">
+          <th mat-header-cell *matHeaderCellDef class="text-center text-{{themeClass}}">Factura</th>
+          <td mat-cell *matCellDef="let element" class="text-center">{{element.factura}}</td>
+        </ng-container>
+
+        <!-- Weight Column -->
+        <ng-container matColumnDef="fecha">
+          <th mat-header-cell *matHeaderCellDef class="text-center text-{{themeClass}}">Fecha</th>
+          <td mat-cell *matCellDef="let element" class="text-center">{{element.fecha}}</td>
+        </ng-container>
+
+        <!-- Symbol Column -->
+        <ng-container matColumnDef="proveedor">
+          <th mat-header-cell *matHeaderCellDef class="text-center text-{{themeClass}}">Proveedor</th>
+          <td mat-cell *matCellDef="let element" class="text-center">{{element.proveedor}}</td>
+        </ng-container>
+
+
+        <ng-container matColumnDef="comprobante">
+          <th mat-header-cell *matHeaderCellDef class="text-center text-{{themeClass}}">Comprobante</th>
+          <td mat-cell *matCellDef="let element" class="text-center">
+            <span class="material-symbols-outlined">
+                file_save
+            </span></td>
+        </ng-container>
+
+
+        <ng-container matColumnDef="detalle">
+          <th mat-header-cell *matHeaderCellDef class="text-center text-{{themeClass}}">Detalle</th>
+          <td mat-cell *matCellDef="let element" class="text-center">{{element.detalle}}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="monto">
+          <th mat-header-cell *matHeaderCellDef class="text-center text-{{themeClass}}">Monto</th>
+          <td mat-cell *matCellDef="let element" class="text-center">{{element.monto}}</td>
+        </ng-container>
+
+
+        <ng-container matColumnDef="responsable">
+          <th mat-header-cell *matHeaderCellDef class="text-center text-{{themeClass}}">Responsable</th>
+          <td mat-cell *matCellDef="let element" class="text-center">{{element.responsable}}</td>
+        </ng-container>
+
+        <!-- Edit Column -->
+        <ng-container matColumnDef="edit">
+          <th mat-header-cell *matHeaderCellDef class="text-center text-{{themeClass}}">Editar</th>
+          <td mat-cell *matCellDef="let element" class="text-center"><mat-icon>edit</mat-icon></td>
+        </ng-container>
+        
+        <!-- Eliminar Column -->
+        <ng-container matColumnDef="remove">
+          <th mat-header-cell *matHeaderCellDef class="text-center text-{{themeClass}}">Eliminar</th>
+          <td mat-cell *matCellDef="let element" (click)="removeData()" class="text-center"><mat-icon>delete</mat-icon></td>
+        </ng-container>
+
+        <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+        <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+      </table>
+
+      
+    </div>
+  </div>
+</section>

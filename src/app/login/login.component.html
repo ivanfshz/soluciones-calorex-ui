@@ -1,0 +1,41 @@
+  <div class="container px-12 py-24 mx-auto">
+    <div class="lg:w-1/2 md:w-2/3 mx-auto">
+      <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="flex flex-wrap -m-2">
+
+        <div class="p-2 w-full">
+          <div class="relative">
+            <label for="username" class="leading-7 text-sm text-gray-300">User</label>
+            <input type="text" id="username"
+                   formControlName="username"
+                   class="w-full bg-opacity-40 rounded border border-red-200 focus:border-red-300 focus:ring-2 focus:ring-red-300 text-base outline-none text-gray-400 py-1 px-3 leading-8 transition-colors duration-200 ease-in-out"
+                   required
+                   autocomplete="off">
+          </div>
+        </div>
+        <p>&nbsp;</p>
+        <div class="p-2 w-full">
+          <div class="relative">
+            <label for="password" class="leading-7 text-sm text-gray-300">Password</label>
+            <input type="password" id="password"
+                   formControlName="password"
+                   class="w-full bg-opacity-40 rounded border border-red-200 focus:border-red-300 focus:ring-2 focus:ring-red-300 text-base outline-none text-gray-400 py-1 px-3 leading-8 transition-colors duration-200 ease-in-out"
+                   required>
+          </div>
+        </div>
+        <br/><br/>
+        <div class="p-2 w-full">
+          <br><br>
+          <br><br>
+          <button type="submit"
+                  class="flex mx-auto text-white bg-red-200 border-0 py-2 px-8 focus:outline-none hover:bg-red-300 rounded text-lg">
+            Login
+          </button>
+        </div>
+
+        <div class="p-2 w-full" *ngIf="errorMessage">
+          <p class="text-red-500 text-center">{{ errorMessage }}</p>
+        </div>
+
+      </form>
+    </div>
+  </div>

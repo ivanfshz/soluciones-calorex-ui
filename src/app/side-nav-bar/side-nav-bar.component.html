@@ -1,0 +1,437 @@
+
+
+<!--SideNavBar-->
+  <mat-sidenav-container class="example-container">
+    <mat-sidenav #sidenav mode="side" opened class="example-sidenav"
+                [fixedInViewport]="options.value.fixed" [fixedTopGap]="options.value.top"
+                [fixedBottomGap]="options.value.bottom">
+
+        <mat-toolbar>
+            <mat-icon aria-label="Menu">plumbing</mat-icon>
+            <p matListItemLine class="demo-2">  ¡Hola, Daniel! </p>
+        </mat-toolbar>
+        <mat-divider></mat-divider>
+        <mat-nav-list>
+            <a mat-list-item href="dashboard">
+                <span class="material-symbols-outlined" routerLinkActive="on">
+                dashboard
+                </span>
+                <p matListItemLine class="demo-2"> Inicio </p>
+            </a>
+            
+            <mat-divider></mat-divider>
+
+            <a mat-list-item href="staff">
+                <mat-icon class="material-symbols-outlined">group_work</mat-icon>
+                <p matListItemLine class="demo-2"> Staff </p>
+            </a>
+
+            <mat-divider></mat-divider>
+
+            <a mat-list-item href="inventario">
+                <mat-icon class="material-symbols-outlined">barcode_scanner</mat-icon>
+                <p matListItemLine class="demo-2"> Productos </p>
+            </a>
+
+            <mat-divider></mat-divider>
+
+            <a mat-list-item href="clientes">
+                <mat-icon class="material-symbols-outlined">supervised_user_circle</mat-icon>
+                <p matListItemLine class="demo-2"> Clientes </p>
+            </a>
+
+            <mat-divider></mat-divider>
+
+            <a mat-list-item href="servicios">
+                <mat-icon class="material-symbols-outlined">handyman</mat-icon>
+                <p matListItemLine class="demo-2"> Servicios </p>
+            </a>
+
+            <mat-divider></mat-divider>
+
+            <a mat-list-item href="ordenes">
+                <mat-icon class="material-symbols-outlined">order_play</mat-icon>
+                <p matListItemLine class="demo-2">&Oacute;rdenes </p>
+            </a>
+            
+            <mat-divider></mat-divider>
+
+            <a mat-list-item href="inventario">
+                <mat-icon class="material-symbols-outlined">inventory</mat-icon>
+                <p matListItemLine class="demo-2"> Inventario </p>
+            </a>
+
+            <mat-divider></mat-divider>
+
+            <a mat-list-item href="proveedores">
+                <mat-icon class="material-symbols-outlined">hand_package</mat-icon>
+                <p matListItemLine class="demo-2"> Proveedores </p>
+            </a>
+
+            <mat-divider></mat-divider>
+
+            <a mat-list-item href="#">
+                <mat-icon class="material-symbols-outlined">attach_money</mat-icon>
+                <p matListItemLine class="demo-2"> Finanzas </p>
+            </a>
+
+            <mat-divider></mat-divider>
+
+            <a mat-list-item href="about">
+                <mat-icon class="material-symbols-outlined">attach_money</mat-icon>
+                <p matListItemLine class="demo-2"> About </p>
+            </a>
+
+
+            <mat-divider></mat-divider>
+
+            <a mat-list-item href="">
+                <mat-icon class="material-symbols-outlined">power_settings_new</mat-icon>
+                <p matListItemLine class="demo-2"> Salir </p>
+            </a>
+        </mat-nav-list>
+    </mat-sidenav>
+
+    <div class="content" #main>
+      HOLLAAAAAA
+    </div>
+
+    <div class="footer" #footer>
+      <app-footer></app-footer>
+    </div>
+  
+  
+  </mat-sidenav-container>
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!--
+<mat-sidenav #sidenav mode="side" opened class="example-sidenav"
+            [fixedInViewport]="options.value.fixed" [fixedTopGap]="options.value.top"
+            [fixedBottomGap]="options.value.bottom">
+
+  <mat-toolbar>
+      <mat-icon aria-label="Menu">plumbing</mat-icon>
+      <p matListItemLine class="demo-2">  ¡Hola, Daniel! </p>
+  </mat-toolbar>
+  <mat-divider></mat-divider>
+  <mat-nav-list>
+      <a mat-list-item href="dashboard">
+          <span class="material-symbols-outlined" routerLinkActive="on">
+          dashboard
+          </span>
+          <p matListItemLine class="demo-2"> Inicio </p>
+      </a>
+      
+      <mat-divider></mat-divider>
+
+      <a mat-list-item href="staff">
+          <mat-icon class="material-symbols-outlined">group_work</mat-icon>
+          <p matListItemLine class="demo-2"> Staff </p>
+      </a>
+
+      <mat-divider></mat-divider>
+
+      <a mat-list-item href="ordenes">
+          <mat-icon class="material-symbols-outlined">order_play</mat-icon>
+          <p matListItemLine class="demo-2">Ordenes </p>
+      </a>
+      
+      <mat-divider></mat-divider>
+
+      <a mat-list-item href="inventario">
+          <mat-icon class="material-symbols-outlined">inventory</mat-icon>
+          <p matListItemLine class="demo-2"> Inventario </p>
+      </a>
+
+      <mat-divider></mat-divider>
+
+      <a mat-list-item href="servicios">
+          <mat-icon class="material-symbols-outlined">handyman</mat-icon>
+          <p matListItemLine class="demo-2"> Servicios </p>
+      </a>
+
+
+      <mat-divider></mat-divider>
+
+      <a mat-list-item href="clientes">
+          <mat-icon class="material-symbols-outlined">supervised_user_circle</mat-icon>
+          <p matListItemLine class="demo-2"> Clientes </p>
+      </a>
+
+      <mat-divider></mat-divider>
+
+      <a mat-list-item href="proveedores">
+          <mat-icon class="material-symbols-outlined">hand_package</mat-icon>
+          <p matListItemLine class="demo-2"> Proveedores </p>
+      </a>
+
+      <mat-divider></mat-divider>
+
+      <a mat-list-item href="#">
+          <mat-icon class="material-symbols-outlined">attach_money</mat-icon>
+          <p matListItemLine class="demo-2"> Finanzas </p>
+      </a>
+
+      <mat-divider></mat-divider>
+
+      <a mat-list-item href="login">
+          <mat-icon class="material-symbols-outlined">power_settings_new</mat-icon>
+          <p matListItemLine class="demo-2"> Salir </p>
+      </a>
+      <mat-divider></mat-divider>
+  </mat-nav-list>
+</mat-sidenav>
+
+
+
+    <mat-sidenav-content [formGroup]="options">
+        <p><button matButton (click)="sidenav.toggle()"><mat-icon aria-label="Menu">menu</mat-icon></button></p>
+    </mat-sidenav-content>
+
+
+
+
+
+
+
+
+
+
+
+  <mat-sidenav #drawer class="sidenav" fixedInViewport
+      [attr.role]="(isExpanded) ? 'dialog' : 'navigation'"
+      [mode]="(isExpanded) ? 'over' : 'side'"
+      [opened]="(isExpanded) === false">
+
+       <br/><br/><br/><br/>
+      <br/><br/><br/><br/>
+      <h3>Menu</h3>
+    <mat-toolbar>
+       <button matButton="elevated" (click)="onHide()" type="submit">
+          <mat-icon aria-label="Menu">menu</mat-icon>
+       </button>
+     
+    </mat-toolbar>
+
+    <mat-nav-list>
+      <a mat-list-item href="#">
+          <p matListItemLine class="demo-2"> </p>
+            <span class="material-symbols-outlined" routerLinkActive="on">
+              dashboard
+              </span>
+      </a>
+      
+      <mat-divider></mat-divider>
+
+      <a mat-list-item href="#">
+          <p matListItemLine class="demo-2"> </p>
+          <mat-icon class="material-symbols-outlined">patient_list</mat-icon>
+      </a>
+
+      <mat-divider></mat-divider>
+
+      <a mat-list-item href="#">
+        <p matListItemLine class="demo-2"> </p>
+        <mat-icon class="material-symbols-outlined">inventory</mat-icon>
+      </a>
+
+      <mat-divider></mat-divider>
+
+      <a mat-list-item href="#">
+          <p matListItemLine class="demo-2"> </p>
+          <mat-icon class="material-symbols-outlined">admin_meds</mat-icon>
+      </a>
+      
+      <mat-divider></mat-divider>
+
+      <a mat-list-item href="#">
+          <p matListItemLine class="demo-2"> </p>
+          <mat-icon class="material-symbols-outlined">
+            archive
+          </mat-icon>
+      </a>
+
+      <mat-divider></mat-divider>
+
+      <a mat-list-item href="#">
+          <p matListItemLine class="demo-2"> </p>
+          <mat-icon class="material-symbols-outlined">
+            security
+          </mat-icon>
+      </a>
+      
+      <mat-divider></mat-divider>
+
+      <a mat-list-item href="#">
+
+          <p matListItemLine class="demo-2"> </p>
+         <mat-icon class="material-symbols-outlined">
+            logout
+          </mat-icon>
+      </a>
+      <mat-divider></mat-divider>
+      </mat-nav-list>
+  </mat-sidenav>
+-->
+
+
+<!--
+  <mat-sidenav #drawer class="sidenav w-1/2" fixedInViewport
+      [attr.role]="(isExpanded) ? 'dialog' : 'navigation'"
+      [mode]="(isExpanded) ? 'over' : 'side'"
+      [opened]="(isExpanded) === false">
+
+       <br/><br/><br/><br/>
+      <br/><br/><br/><br/>
+      <h3>Menu</h3>
+    <mat-toolbar>
+
+       <button matButton="elevated" (click)="onHide()" type="submit">
+          <mat-icon class="material-symbols-outlined Menu">menu</mat-icon>
+       </button>
+     
+    </mat-toolbar>
+
+    <mat-nav-list>
+      <a mat-list-item href="#">
+          <p matListItemLine class="demo-2 text-{{themeClass}}"> Administracion </p>
+            <mat-icon class="material-symbols-outlined">
+              dashboard
+            </mat-icon>
+      </a>
+      
+      <mat-divider></mat-divider>
+
+      <a mat-list-item href="#">
+          <p matListItemLine class="demo-2 text-{{themeClass}}"> Pacientes </p>
+          <mat-icon class="material-symbols-outlined">patient_list</mat-icon>
+      </a>
+      
+      <mat-divider></mat-divider>
+
+      <a mat-list-item href="#">
+          <p matListItemLine class="demo-2 text-{{themeClass}}"> Productos </p>
+          <mat-icon class="material-symbols-outlined">admin_meds</mat-icon>
+      </a>
+
+      <mat-divider></mat-divider>
+
+      <a mat-list-item href="#">
+          <p matListItemLine class="demo-2 text-{{themeClass}}" > Inventario </p>
+          <mat-icon class="material-symbols-outlined">
+            inventory
+          </mat-icon>
+      </a>
+
+      <mat-divider></mat-divider>
+
+      <a mat-list-item href="#">
+        <p matListItemLine class="demo-2 text-{{themeClass}}" > Archivo </p>
+        <mat-icon class="material-symbols-outlined">archive</mat-icon>
+      </a>
+
+      <mat-divider></mat-divider>
+
+      <a mat-list-item href="#">
+          <p matListItemLine class="demo-2 text-{{themeClass}}" > Seguridad </p>
+          <mat-icon class="material-symbols-outlined">
+            security
+          </mat-icon>
+      </a>
+      
+      <mat-divider></mat-divider>
+
+      <a mat-list-item href="#">
+          <p matListItemLine class="demo-2 text-{{themeClass}}"> Salir </p>
+          <mat-icon class="material-symbols-outlined">
+            logout
+          </mat-icon>
+      </a>
+      <mat-divider></mat-divider>
+    </mat-nav-list>
+  </mat-sidenav>
+  <mat-sidenav-content>
+    <mat-toolbar>
+      @if (isHandset$ | async) {
+        <button
+          type="button"
+          aria-label="Toggle sidenav"
+          mat-icon-button
+          (click)="drawer.toggle()">
+          <mat-icon aria-label="Side nav toggle icon">menu</mat-icon>
+        </button>
+      }
+      <span>routingExample</span>
+    </mat-toolbar>
+  </mat-sidenav-content>
+</mat-sidenav-container>
+
+<mat-drawer-container class="example-container mat-typography" autosize>
+  <mat-drawer #drawer mode="side" disableClose="true" opened="true">
+    <button mat-mini-fab (click)="isExpanded = !isExpanded" color="warn" style="margin: 10px;">
+      <mat-icon aria-label="Menu">menu</mat-icon>
+    </button>
+    <mat-nav-list>
+
+   
+      <mat-list-item>
+        <mat-icon mat-list-icon>person</mat-icon>
+        <h4 mat-line *ngIf="isExpanded">Management A</h4>
+      </mat-list-item>
+      <mat-list-item>
+        <mat-icon mat-list-icon>assignment</mat-icon>
+        <h4 mat-line *ngIf="isExpanded">Management B</h4>
+      </mat-list-item>
+      <mat-list-item>
+        <mat-icon mat-list-icon>domain</mat-icon>
+        <h4 mat-line *ngIf="isExpanded">Management C</h4>
+      </mat-list-item>
+      <mat-list-item>
+        <mat-icon mat-list-icon>folder_shared</mat-icon>
+        <h4 mat-line *ngIf="isExpanded">Management X</h4>
+      </mat-list-item>
+     
+      <mat-list>
+        <h3 matSubheader>Folders</h3>
+          <mat-list-item>
+              <mat-icon matListIcon>folder</mat-icon>
+              <h4 matListItemTitle>Name</h4>
+              <p matListItemLine class="demo-2"> yeap! </p>
+          </mat-list-item>
+        <mat-divider></mat-divider>
+        <h3 matSubheader>Notes</h3>
+          <mat-list-item>
+              <mat-icon matListIcon>note</mat-icon>
+              <h4 matListItemTitle>note name</h4>
+              <p matListItemLine class="demo-2"> yeap </p>
+          </mat-list-item>
+      </mat-list>
+
+    </mat-nav-list>
+  </mat-drawer>
+
+ 
+</mat-drawer-container>
+-->

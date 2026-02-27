@@ -1,0 +1,241 @@
+
+
+<section class="text-gray-400 body-font">
+     
+      <mat-sidenav-container class="example-container">
+         <!--SideNavBar-->
+        <mat-sidenav #sidenav mode="side" opened class="example-sidenav"
+                    [fixedInViewport]="options.value.fixed" [fixedTopGap]="options.value.top"
+                    [fixedBottomGap]="options.value.bottom">
+
+            <mat-toolbar>
+                <mat-icon aria-label="Menu">plumbing</mat-icon>
+                <p matListItemLine class="demo-2">  ¡Hola, Daniel! </p>
+            </mat-toolbar>
+            <mat-divider></mat-divider>
+            <mat-nav-list>
+                <a mat-list-item href="dashboard">
+                    <span class="material-symbols-outlined" routerLinkActive="on">
+                    dashboard
+                    </span>
+                    <p matListItemLine class="demo-2"> Inicio </p>
+                </a>
+
+                <mat-divider></mat-divider>
+
+                <a mat-list-item href="ordenes">
+                    <mat-icon class="material-symbols-outlined">order_play</mat-icon>
+                    <p matListItemLine class="demo-2">&Oacute;rdenes </p>
+                </a>
+                
+                <mat-divider></mat-divider>
+
+                <a mat-list-item href="staff">
+                    <mat-icon class="material-symbols-outlined">group_work</mat-icon>
+                    <p matListItemLine class="demo-2"> Staff </p>
+                </a>
+
+                <mat-divider></mat-divider>
+
+                <a mat-list-item href="productos">
+                    <mat-icon class="material-symbols-outlined">barcode_scanner</mat-icon>
+                    <p matListItemLine class="demo-2"> Productos </p>
+                </a>
+
+                <mat-divider></mat-divider>
+
+                <a mat-list-item href="clientes">
+                    <mat-icon class="material-symbols-outlined">supervised_user_circle</mat-icon>
+                    <p matListItemLine class="demo-2"> Clientes </p>
+                </a>
+
+                <mat-divider></mat-divider>
+
+                <a mat-list-item href="servicios">
+                    <mat-icon class="material-symbols-outlined">handyman</mat-icon>
+                    <p matListItemLine class="demo-2"> Servicios </p>
+                </a>
+                
+                <mat-divider></mat-divider>
+
+                <a mat-list-item href="inventario">
+                    <mat-icon class="material-symbols-outlined">inventory</mat-icon>
+                    <p matListItemLine class="demo-2"> Inventario </p>
+                </a>
+
+                <mat-divider></mat-divider>
+
+                <a mat-list-item href="proveedores">
+                    <mat-icon class="material-symbols-outlined">hand_package</mat-icon>
+                    <p matListItemLine class="demo-2"> Proveedores </p>
+                </a>
+
+                <mat-divider></mat-divider>
+
+                <a mat-list-item href="#">
+                    <mat-icon class="material-symbols-outlined">attach_money</mat-icon>
+                    <p matListItemLine class="demo-2"> Finanzas </p>
+                </a>
+
+                <mat-divider></mat-divider>
+
+                <a mat-list-item href="">
+                    <mat-icon class="material-symbols-outlined">power_settings_new</mat-icon>
+                    <p matListItemLine class="demo-2"> Salir </p>
+                </a>
+            </mat-nav-list>
+        </mat-sidenav>
+        <!--SideNavBar-->
+
+        <!--Content-->
+        <div class="demo-button-container items-center p-2 w-auto"></div>
+            
+        <div class="p-2 w-3/4 items-center text-center">
+            <h1 class="text-red-300">
+                <mat-icon class="material-symbols-outlined">barcode_scanner</mat-icon>
+                PRODUCTOS
+            </h1>
+        </div>
+
+        <!--form-->
+        <div class="p-2 w-auto">
+            <mat-expansion-panel hideToggle>
+                <mat-expansion-panel-header>
+                <mat-panel-title> 
+                    <mat-button-toggle (click)="addData()" >
+                    <mat-icon>add</mat-icon>
+                </mat-button-toggle>
+                </mat-panel-title>
+                <mat-panel-description> 
+                    <b class="text-gray-400">AGREGAR PRODUCTO</b>
+                </mat-panel-description>
+
+                </mat-expansion-panel-header>
+                    <form [formGroup]="productoForm" (ngSubmit)="submitProduct()" class="flex flex-wrap -m-2">
+                    <div class="p-6 w-full">
+                        <div class="relative">
+                        <label for="sku" class="leading-7 text-sm text-gray-400">SKU</label>
+                        <input type="text" 
+                                id="sku"
+                                formControlName="sku"
+                                class="w-full bg-opacity-40 rounded border border-{{themeClass}} focus:border-{{themeClass}}-100 focus:ring-2 focus:ring-{{themeClass}} text-base outline-none text-gray py-1 px-3 leading-8 transition-colors duration-200 ease-in-out"
+                                required>
+                        </div>
+                    </div>
+                        <div class="p-6 w-1/2">
+                        <div class="relative">
+                        <label for="nombre" class="leading-7 text-sm text-gray-400">Nombre</label>
+                        <input type="text" 
+                                id="nombre"
+                                formControlName="nombre"
+                                class="w-full bg-opacity-40 rounded border border-{{themeClass}} focus:border-{{themeClass}}-100 focus:ring-2 focus:ring-{{themeClass}} text-base outline-none text-gray py-1 px-3 leading-8 transition-colors duration-200 ease-in-out"
+                                required>
+                        </div>
+                    </div>
+
+                    <div class="p-6 w-1/2">
+                        <div class="relative">
+                        <label for="precio" class="leading-7 text-sm text-gray-400">Precio</label>
+                        <input type="text" 
+                                id="precio"
+                                formControlName="precio"
+                                class="w-full bg-opacity-40 rounded border border-{{themeClass}} focus:border-{{themeClass}}-100 focus:ring-2 focus:ring-{{themeClass}} text-base outline-none text-gray py-1 px-3 leading-8 transition-colors duration-200 ease-in-out"
+                                required>
+                        </div>
+                    </div>
+
+
+                    <div class="p-6 w-full">
+                        <div class="relative">
+                        <label for="descripcion" class="leading-7 text-sm text-gray-400">Descripcion</label>
+                        <input type="textarea" 
+                                id="descripcion"
+                                formControlName="descripcion"
+                                class="w-full bg-opacity-40 rounded border border-{{themeClass}} focus:border-{{themeClass}}-100 focus:ring-2 focus:ring-{{themeClass}} text-base outline-none text-gray py-1 px-3 leading-8 transition-colors duration-200 ease-in-out"
+                                required>
+                        </div>
+                    </div>
+
+                    <div class="p-6 w-full">
+                        <button matButton="elevated" (click)="addData()" type="submit"
+                                class="demo-button flex  text-gray-100 bg-{{themeClass}} border-0 py-1 px-12 focus:outline-none hover:bg-blue-500 rounded text-sm">
+                        Agregar
+                        </button>
+                    </div>
+
+                    <div class="p-6 w-full">
+                        <p class="text-red-500 text-center">{{ errorMessage }}</p>
+                    </div>
+                </form>
+            </mat-expansion-panel>
+        </div>
+        <!--form-->
+
+        <!--table-->
+        <div class="demo-button-container items-center p-9 w-auto">
+            <div class="p-2 w-auto">
+                <table mat-table [dataSource]="dataSource" class="mat-elevation-z8 demo-table">
+                    <!-- Name Column -->
+                    <ng-container matColumnDef="sku">
+                    <th mat-header-cell *matHeaderCellDef class="text-center text-{{themeClass}}">SKU</th>
+                    <td mat-cell *matCellDef="let element">{{element.sku}}</td>
+                    </ng-container>
+
+                    <ng-container matColumnDef="nombre">
+                    <th mat-header-cell *matHeaderCellDef class="text-center text-{{themeClass}}">Nombre</th>
+                    <td mat-cell *matCellDef="let element"><b>{{element.nombre}}</b></td>
+                    </ng-container>
+
+                    <!-- Symbol Column -->
+                    <ng-container matColumnDef="precio">
+                    <th mat-header-cell *matHeaderCellDef class="text-center text-{{themeClass}}">Precio</th>
+                    <td mat-cell *matCellDef="let element"><p class="bg-yellow-100">$ {{element.precio}}.00 </p></td>
+                    </ng-container>
+
+
+                    <ng-container matColumnDef="disponibilidad">
+                    <th mat-header-cell *matHeaderCellDef class="text-center text-{{themeClass}}"> Disponibilidad </th>
+                    
+                    <td mat-cell *matCellDef="let element">
+                        @if (element.disponibilidad) {
+                        <button class="demo-button flex text-gray-200 bg-green-100 border-0 py-1/2 px-12 focus:outline-none hover:bg-blue-100 rounded text-sm">
+                            &nbsp;
+                        </button>
+                        } @else {
+                        <button class="demo-button flex text-gray-200 bg-red-100 border-0 py-1/2 px-12 focus:outline-none hover:bg-blue-100 rounded text-sm">
+                            &nbsp;
+                        </button>
+                        }
+                    </td>
+
+                    </ng-container>
+
+                    <!-- Weight Column -->
+                    <ng-container matColumnDef="descripcion">
+                    <th mat-header-cell *matHeaderCellDef class="text-center text-{{themeClass}}">Descripcion</th>
+                    <td mat-cell *matCellDef="let element">{{element.descripcion}}</td>
+                    </ng-container>
+
+                    <!-- Edit Column -->
+                    <ng-container matColumnDef="edit">
+                    <th mat-header-cell *matHeaderCellDef class="text-center text-{{themeClass}}">Editar</th>
+                    <td mat-cell *matCellDef="let element"><mat-icon>edit</mat-icon></td>
+                    </ng-container>
+                    
+                    <!-- Eliminar Column -->
+                    <ng-container matColumnDef="remove">
+                    <th mat-header-cell *matHeaderCellDef class="text-center text-{{themeClass}}">Eliminar</th>
+                    <td mat-cell *matCellDef="let element" (click)="removeData()"><mat-icon>delete</mat-icon></td>
+                    </ng-container>
+
+                    <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+                    <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+                </table>
+            </div>
+        </div>
+        <!--table-->
+         <!--Content-->
+      </mat-sidenav-container>
+</section>
+
+

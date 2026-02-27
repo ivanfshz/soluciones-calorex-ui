@@ -1,0 +1,33 @@
+.footer-container {
+  height: 12px;
+  margin-top: 120px;
+}
+.footer-content {
+  margin: 0 auto;
+  text-align: center;
+}
+
+.gray {
+
+  color: gray;
+}
+
+.purple {
+
+  color: purple;
+}
+
+.green {
+
+  color: green;
+}
+
+.blue {
+
+  color: blue;
+}
+
+.default{
+background-color: #1976d2;
+color: blue;
+}
