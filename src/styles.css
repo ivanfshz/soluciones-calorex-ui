@@ -1,0 +1,23 @@
+/* You can add global styles to this file, and also import other style files */
+
+html, body { height: 100%; }
+body { 
+    margin: 0; 
+    /*font-family: Roboto, "Helvetica Neue", sans-serif; */
+    font-family: "Montserrat Alternates", "Courier Prime";
+}
+
+
+.blink_me {
+  animation: blinker 2s linear infinite;
+}
+
+.blink_me2 {
+  animation: blinker 3s linear infinite;
+}
+
+@keyframes blinker {
+  50% {
+    opacity: 0;
+  }
+}
