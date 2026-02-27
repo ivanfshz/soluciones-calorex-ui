@@ -84,8 +84,12 @@ export class OrdenesComponent {
       id: new FormControl('', Validators.required),
       fecha: new FormControl('', Validators.required),
       cliente: new FormControl('', Validators.required),
-      disponibilidad: new FormControl(0, Validators.nullValidator),
-      responsable: new FormControl('', [Validators.required])
+      servicio: new FormControl(0, Validators.nullValidator),
+      responsable: new FormControl('', [Validators.required]),
+      detalle: new FormControl('', [Validators.required]),
+      total: new FormControl('', [Validators.required]),
+      liquidado: new FormControl('', [Validators.required]),
+
     });
   
 

@@ -87,12 +87,109 @@
         </mat-sidenav>
         <!--SideNavBar-->
 
+
         <!--Content-->
         <div class="demo-button-container items-center p-2 w-auto"></div>
 
         <div class="p-2 w-3/4 items-center text-center">
             <h1 class="text-red-300 "><mat-icon class="material-symbols-outlined">order_play</mat-icon>ORDENES</h1>
         </div>
+
+
+         <!--form-->
+        <div class="p-2 w-auto">
+            <mat-expansion-panel hideToggle>
+                <mat-expansion-panel-header>
+                <mat-panel-title> 
+                    <mat-button-toggle (click)="addData()" >
+                    <mat-icon>add</mat-icon>
+                </mat-button-toggle>
+                </mat-panel-title>
+                <mat-panel-description> 
+                    <b class="text-gray-400">AGREGAR ORDEN</b>
+                </mat-panel-description>
+
+                </mat-expansion-panel-header>
+                    <form [formGroup]="productoForm" (ngSubmit)="submitProduct()" class="flex flex-wrap -m-2">
+                    <div class="p-6 w-full">
+                        <div class="relative">
+                        <label for="id" class="leading-7 text-sm text-gray-400">ID</label>
+                        <input type="text" 
+                                id="id"
+                                formControlName="id"
+                                class="w-full bg-opacity-40 rounded border border-{{themeClass}} focus:border-{{themeClass}}-100 focus:ring-2 focus:ring-{{themeClass}} text-base outline-none text-gray py-1 px-3 leading-8 transition-colors duration-200 ease-in-out"
+                                required>
+                        </div>
+                    </div>
+                    <div class="p-6 w-1/2">
+                        <div class="relative">
+                        <label for="fecha" class="leading-7 text-sm text-gray-400">Fecha</label>
+                        <input type="text" 
+                                id="fecha"
+                                formControlName="fecha"
+                                class="w-full bg-opacity-40 rounded border border-{{themeClass}} focus:border-{{themeClass}}-100 focus:ring-2 focus:ring-{{themeClass}} text-base outline-none text-gray py-1 px-3 leading-8 transition-colors duration-200 ease-in-out"
+                                required>
+                        </div>
+                    </div>
+
+                    <div class="p-6 w-1/2">
+                        <div class="relative">
+                        <label for="responsable" class="leading-7 text-sm text-gray-400">Responsable</label>
+                        <input type="email" 
+                                id="responsable"
+                                formControlName="responsable"
+                                class="w-full bg-opacity-40 rounded border border-{{themeClass}} focus:border-{{themeClass}}-100 focus:ring-2 focus:ring-{{themeClass}} text-base outline-none text-gray py-1 px-3 leading-8 transition-colors duration-200 ease-in-out"
+                                required>
+                        </div>
+                    </div>
+
+                    <div class="p-6 w-1/2">
+                        <div class="relative">
+                        <label for="servicio" class="leading-7 text-sm text-gray-400">Servicio</label>
+                        <input type="text" 
+                                id="servicio"
+                                formControlName="servicio"
+                                class="w-full bg-opacity-40 rounded border border-{{themeClass}} focus:border-{{themeClass}}-100 focus:ring-2 focus:ring-{{themeClass}} text-base outline-none text-gray py-1 px-3 leading-8 transition-colors duration-200 ease-in-out"
+                                required>
+                        </div>
+                    </div>
+
+                    <div class="p-6 w-1/2">
+                        <div class="relative">
+                        <label for="detalle" class="leading-7 text-sm text-gray-400">Detalle</label>
+                        <input type="text" 
+                                id="detalle"
+                                formControlName="detalle"
+                                class="w-full bg-opacity-40 rounded border border-{{themeClass}} focus:border-{{themeClass}}-100 focus:ring-2 focus:ring-{{themeClass}} text-base outline-none text-gray py-1 px-3 leading-8 transition-colors duration-200 ease-in-out"
+                                required>
+                        </div>
+                    </div>
+            
+                    <div class="p-6 w-1/2">
+                        <div class="relative">
+                        <label for="total" class="leading-7 text-sm text-gray-400">Total</label>
+                        <input type="text" 
+                                id="total"
+                                formControlName="total"
+                                class="w-full bg-opacity-40 rounded border border-{{themeClass}} focus:border-{{themeClass}}-100 focus:ring-2 focus:ring-{{themeClass}} text-base outline-none text-gray py-1 px-3 leading-8 transition-colors duration-200 ease-in-out"
+                                required>
+                        </div>
+                    </div>
+                    
+                    <div class="p-6 w-full">
+                        <button matButton="elevated" (click)="addData()" type="submit"
+                                class="demo-button flex  text-gray-100 bg-{{themeClass}} border-0 py-1 px-12 focus:outline-none hover:bg-blue-500 rounded text-sm">
+                        Agregar
+                        </button>
+                    </div>
+
+                    <div class="p-6 w-full">
+                        <p class="text-red-500 text-center">{{ errorMessage }}</p>
+                    </div>
+                </form>
+            </mat-expansion-panel>
+        </div>
+        <!--form-->
 
        <div class="demo-button-container items-center p-9 w-auto">
             <div class="p-2 w-auto">
